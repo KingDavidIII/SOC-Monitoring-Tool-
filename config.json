@@ -1,0 +1,8 @@
+{
+  "scan_interval_seconds": 5,
+  "log_file": "soc_logs.txt",
+  "monitored_paths": ["C:/Users/Public/Documents", "C:/Windows/System32"],
+  "alert_levels": ["INFO", "WARNING", "CRITICAL"],
+  "network_monitor": true,
+  "process_monitor": true
+}

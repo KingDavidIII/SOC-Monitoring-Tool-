@@ -1,0 +1,8 @@
+User login successful
+Unauthorized access attempt
+System running fine
+CRITICAL: server overload
+FAILED login attempt
+CRITICAL: CPU overload
+ERROR: Disk failure detected
+ERROR: CPU overload
