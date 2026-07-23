@@ -1,0 +1,79 @@
+{
+  "application": {
+    "database_file": "data/soc_events.db",
+    "log_file": "logs/soc_monitor.log",
+    "jsonl_event_file": "logs/security_events.jsonl",
+    "log_level": "INFO",
+    "retention_days": 30
+  },
+  "collectors": {
+    "process": {
+      "enabled": true,
+      "interval_seconds": 3
+    },
+    "network": {
+      "enabled": true,
+      "interval_seconds": 5,
+      "suspicious_ports": [23, 445, 1337, 3389, 4444, 5555, 6667],
+      "common_ports": [53, 80, 123, 443, 5228, 8080],
+      "allowlisted_destinations": [],
+      "blocklisted_destinations": []
+    },
+    "filesystem": {
+      "enabled": true,
+      "interval_seconds": 30,
+      "paths": [
+        "C:/Users/Public/Documents",
+        "C:/Windows/System32/drivers/etc",
+        "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/StartUp"
+      ],
+      "exclude_patterns": [
+        "*/wbem/logs/*",
+        "*/wbem/repository/*",
+        "*/catroot2/*",
+        "*/softwaredistribution/*",
+        "*/temp/*",
+        "*/logs/*",
+        "*.tmp",
+        "*.log"
+      ],
+      "critical_extensions": [".exe", ".dll", ".sys", ".ps1", ".bat", ".cmd", ".vbs", ".js"],
+      "max_hash_size_mb": 32
+    }
+  },
+  "detection": {
+    "minimum_persisted_severity": "INFO",
+    "minimum_alert_severity": "MEDIUM",
+    "deduplication_window_seconds": 60,
+    "suspicious_process_names": [
+      "powershell.exe",
+      "pwsh.exe",
+      "cmd.exe",
+      "wscript.exe",
+      "cscript.exe",
+      "mshta.exe",
+      "rundll32.exe",
+      "regsvr32.exe",
+      "certutil.exe",
+      "bitsadmin.exe",
+      "schtasks.exe"
+    ],
+    "suspicious_command_tokens": [
+      "-encodedcommand",
+      "-enc",
+      "frombase64string",
+      "downloadstring",
+      "invoke-webrequest",
+      "invoke-expression",
+      "iwr",
+      "iex",
+      "executionpolicy bypass",
+      "windowstyle hidden"
+    ],
+    "office_process_names": ["winword.exe", "excel.exe", "powerpnt.exe", "outlook.exe"]
+  },
+  "dashboard": {
+    "refresh_interval_ms": 1000,
+    "max_rows": 500
+  }
+}

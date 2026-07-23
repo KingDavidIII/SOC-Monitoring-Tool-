@@ -1,0 +1,41 @@
+SOC Monitoring v2.0.3 - Validation Report
+==========================================
+
+Release focus
+-------------
+Process command-line detection hardening and contextual Windows Installer analysis.
+
+Completed checks
+----------------
+- Python source compilation: PASSED
+- Ruff formatting check: PASSED
+- Ruff lint check: PASSED
+- Automated test suite: 22 PASSED
+- Exact reported event replay: PASSED
+
+Reported event replay result
+----------------------------
+PID 16232 -> INFO, risk 5, PROC-MSI-EMBEDDING
+PID 14140 -> INFO, risk 5, PROC-MSI-EMBEDDING
+
+Expected reason set
+-------------------
+- New process observed
+- Trusted Windows Installer COM worker pattern
+
+Security regression coverage
+----------------------------
+- Real PowerShell iex alias remains detected.
+- Invoke-Expression remains PowerShell-scoped.
+- Encoded PowerShell commands remain detected.
+- Token boundaries prevent iex matching inside msiexec.exe or other words.
+- Trusted System32/SysWOW64 Windows Installer COM workers remain informational.
+- Unexpected msiexec.exe executable paths become critical.
+- Remote MSI packages and user-writable package paths increase risk.
+- Suspicious parent processes and unattended untrusted installs increase risk.
+
+Platform note
+-------------
+Full process and network visibility on Windows depends on operating-system permissions.
+Administrator elevation is recommended. Trusted-path context is not a replacement for
+future digital-signature verification.
