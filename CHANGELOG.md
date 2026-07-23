@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.4 - 2026-07-23
+
+### Added
+
+- Windows GitHub Actions validation across Python 3.11, 3.12, 3.13, and 3.14.
+- CI status badge and public dashboard preview in the project README.
+- Repository description and cybersecurity-focused discovery topics.
+- Published GitHub release workflow and archived prototype branch.
+
+### Changed
+
+- Promoted the tested post-v2.0.3 repository state to v2.0.4.
+- Improved repository presentation and release documentation.
+
 ## 2.0.3 — Process detection hardening
 
 ### Fixed

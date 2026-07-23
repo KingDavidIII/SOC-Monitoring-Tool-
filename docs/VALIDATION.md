@@ -1,6 +1,6 @@
 # Validation
 
-The v2.0.3 package was validated with:
+The v2.0.4 package was validated with:
 
 ```text
 python -m compileall -q .

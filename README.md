@@ -1,4 +1,4 @@
-# SOC Monitoring v2.0.3
+# SOC Monitoring v2.0.4
 
 [![CI](https://github.com/KingDavidIII/SOC-Monitoring-Tool-/actions/workflows/ci.yml/badge.svg)](https://github.com/KingDavidIII/SOC-Monitoring-Tool-/actions/workflows/ci.yml)
 
@@ -9,6 +9,7 @@ A production-oriented refactor of the original Windows SOC monitoring prototype.
 ![SOC Monitoring Tool dashboard](docs/images/dashboard-overview.png)
 
 The dashboard provides live visibility into process, network, and filesystem activity, with contextual risk scoring, severity filtering, persistent event history, CSV export, and collector-health monitoring.
+
 ## What changed
 
 - Stoppable, supervised collector threads with health and error reporting
