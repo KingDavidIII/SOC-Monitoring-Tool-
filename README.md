@@ -1,5 +1,7 @@
 # SOC Monitoring v2.0.3
 
+[![CI](https://github.com/KingDavidIII/SOC-Monitoring-Tool-/actions/workflows/ci.yml/badge.svg)](https://github.com/KingDavidIII/SOC-Monitoring-Tool-/actions/workflows/ci.yml)
+
 A production-oriented refactor of the original Windows SOC monitoring prototype. It collects host telemetry, normalises observations, applies deterministic risk scoring, suppresses duplicate noise, stores structured events in SQLite, writes JSONL security events, and presents an incremental Tkinter dashboard.
 
 ## What changed
